@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Christmas Surprise</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,.18) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 25%, rgba(255,255,255,.13) 0 2px, transparent 3px),
+        radial-gradient(circle at 50% 70%, rgba(255,255,255,.10) 0 2px, transparent 3px),
+        linear-gradient(145deg, #172a52, #0b1833 58%, #071023);
+      background-size: 180px 180px, 230px 230px, 300px 300px, auto;
+    }
+    .snow { position: fixed; inset: 0; pointer-events: none; }
+    .flake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255,255,255,.75);
+      animation: fall linear infinite;
+    }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+    .scene {
+      position: relative;
+      width: 320px;
+      height: 470px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 28px;
+    }
+    .title {
+      position: absolute;
+      top: 18px;
+      text-align: center;
+      width: 100%;
+      letter-spacing: 2px;
+      font-size: 15px;
+      opacity: .9;
+    }
+    .box-wrap {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      perspective: 800px;
+    }
+    .lid {
+      position: absolute;
+      z-index: 4;
+      left: -12px;
+      bottom: 176px;
+      width: 284px;
+      height: 78px;
+      border: 2px solid rgba(255,255,255,.18);
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(135deg, #c9384d, #8f1e31);
+      box-shadow: 0 12px 24px rgba(0,0,0,.28);
+      transform-origin: 50% 100%;
+      transition: transform 1s cubic-bezier(.2,.75,.25,1), bottom 1s ease;
+    }
+    .lid::after {
+      content: "";
+      position: absolute;
+      left: 116px;
+      top: 0;
+      width: 50px;
+      height: 78px;
+      background: linear-gradient(90deg, #f3d9a0, #fff1c5, #dfc27d);
+    }
+    .box {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      bottom: 0;
+      width: 260px;
+      height: 178px;
+      border: 2px solid rgba(255,255,255,.15);
+      border-radius: 3px 3px 12px 12px;
+      background: linear-gradient(135deg, #b72e43, #86182a);
+      box-shadow: 0 22px 35px rgba(0,0,0,.38);
+      overflow: hidden;
+    }
+    .box::before {
+      content: "";
+      position: absolute;
+      left: 104px;
+      top: 0;
+      width: 52px;
+      height: 178px;
+      background: linear-gradient(90deg, #dcc17d, #fff1c3, #d0af62);
+    }
+    .box::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 25px;
+      background: rgba(90,0,20,.22);
+    }
+
+    .surprise {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      bottom: 112px;
+      width: 220px;
+      min-height: 210px;
+      transform: translate(-50%, 105px) scale(.75);
+      opacity: 0;
+      transition: transform 1.25s cubic-bezier(.18,.9,.28,1) .35s, opacity .5s ease .35s;
+      text-align: center;
+    }
+    .heart {
+      position: relative;
+      width: 94px;
+      height: 94px;
+      margin: 0 auto 18px;
+      transform: rotate(-45deg);
+      background: linear-gradient(135deg, #ff8fa3, #e62f63);
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,.28));
+      border-radius: 12px 0 12px 0;
+    }
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      background: inherit;
+    }
+    .heart::before { top: -47px; left: 0; }
+    .heart::after { top: 0; left: 47px; }
+    .message {
+      position: relative;
+      z-index: 2;
+      margin: 0 auto;
+      width: 220px;
+      color: #7a1830;
+      background: #fffaf0;
+      border: 1px solid #eddca9;
+      border-radius: 18px;
+      padding: 14px 13px 12px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+    }
+    .message strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.18;
+      margin-bottom: 7px;
+    }
+    .message span { font-size: 13px; line-height: 1.45; }
+    .rose {
+      position: absolute;
+      z-index: 6;
+      opacity: 0;
+      font-size: 34px;
+      filter: drop-shadow(0 7px 7px rgba(0,0,0,.25));
+      transition: transform 1.2s cubic-bezier(.18,.9,.28,1), opacity .6s ease;
+    }
+    .rose.one { left: -25px; bottom: 45px; }
+    .rose.two { right: -28px; bottom: 58px; }
+    .rose.three { left: 8px; bottom: 112px; }
+    .open .rose { opacity: 1; }
+    .open .rose.one { transform: translate(-22px, -28px) rotate(-18deg); }
+    .open .rose.two { transform: translate(24px, -18px) rotate(16deg); }
+    .open .rose.three { transform: translate(-8px, -78px) rotate(-8deg) scale(.9); }
+
+    .open .lid {
+      bottom: 235px;
+      transform: rotateX(58deg) rotateZ(-7deg) translateY(-8px);
+    }
+    .open .surprise {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+    }
+
+    button {
+      position: absolute;
+      bottom: -5px;
+      z-index: 10;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      padding: 12px 22px;
+      color: #fff;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+      font: 600 14px Arial, sans-serif;
+      letter-spacing: .4px;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    button:hover { background: rgba(255,255,255,.2); transform: translateY(-2px); }
+    .open button { opacity: 0; pointer-events: none; }
+
+    .confetti {
+      position: fixed;
+      z-index: 20;
+      width: 8px;
+      height: 14px;
+      pointer-events: none;
+      animation: confetti-fall 2.8s ease-in forwards;
+    }
+    @keyframes confetti-fall {
+      0% { transform: translate(0,0) rotate(0); opacity: 1; }
+      100% { transform: translate(var(--x), 80vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+  <main class="scene" id="scene">
+    <div class="title">A LITTLE CHRISTMAS SURPRISE</div>
+    <div class="box-wrap">
+      <div class="surprise">
+        <div class="heart"></div>
+        <div class="message">
+          <strong>Merry Christmas Symone! ❤️🎄</strong>
+          <span>Hope you have a great day, beautiful.<br>I truly appreciate us getting closer too.<br>To my boss lady 🫶🏾, from Allen</span>
+        </div>
+        <span class="rose one">🌹</span>
+        <span class="rose two">🌹</span>
+        <span class="rose three">🌹</span>
+      </div>
+      <div class="lid"></div>
+      <div class="box"></div>
+    </div>
+    <button id="openButton" type="button">Open your gift</button>
+  </main>
+  <script>
+    const scene = document.getElementById("scene");
+    const button = document.getElementById("openButton");
+    const snow = document.getElementById("snow");
+
+    for (let i = 0; i < 38; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = i % 4 ? "•" : "✦";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (8 + Math.random() * 13) + "px";
+      flake.style.animationDuration = (5 + Math.random() * 8) + "s";
+      flake.style.animationDelay = (-Math.random() * 10) + "s";
+      snow.appendChild(flake);
+    }
+
+    function celebrate() {
+      const colors = ["#fff1c5", "#e84d66", "#75c4a5", "#ff9fbb", "#fff"];
+      for (let i = 0; i < 70; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = (50 + (Math.random() - .5) * 18) + "vw";
+        piece.style.top = "38vh";
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty("--x", ((Math.random() - .5) * 220) + "px");
+        piece.style.animationDelay = (Math.random() * .25) + "s";
+        piece.style.animationDuration = (2.2 + Math.random() * 1.2) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4000);
+      }
+    }
+
+    button.addEventListener("click", () => {
+      scene.classList.add("open");
+      celebrate();
+    });
+  </script>
+</body>
+</html>
